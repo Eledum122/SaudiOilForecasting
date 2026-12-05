@@ -1,0 +1,15 @@
+Breaks selected (BIC, LWZ) : 3 | 3 
+First years of new trend regimes : 1973 | 1983 | 1992 
+ICSS breaks (last year of regime) : 1981 | 1991 
+SD growth 1963-1991 / 1992-2025 : 19.1 | 6.8 
+Variance-ratio F and p : 7.82 | 4.4e-08 
+Levene p : 0.00034 
+Excluded from 10% MCS at h=1 : ARIMA-exp | ARIMA-roll20 | BreakTrend-AR | LSTM 
+Excluded from 10% MCS at h=3 : RW-drift | ARIMA-exp | BreakTrend-AR | MS-2reg | LSTM 
+All methods use the same forecasts : TRUE 
+Forecasts evaluated at h = 1, 3, 5 : 34 | 32 | 30 
+Rolling-10 lowest score (cases of 27) : 21 
+Lowest score by horizon (model, method, score) : h=1: RW-drift, Rolling-10, 43.8 | h=3: Combination, Rolling-10, 79.9 | h=5: RW, Rolling-10, 102.1 
+BreakTrend-AR model-based coverage h=3, h=5 : 0.69 | 0.47 
+Rolling-10 coverage at 80% (min, max) : 0.74 | 1 
+Model-based coverage at 80% by model/h : ARIMA-exp h1=1 | ARIMA-exp h3=1 | ARIMA-exp h5=1 | ARIMA-roll20 h1=0.76 | ARIMA-roll20 h3=0.81 | ARIMA-roll20 h5=0.73 | BreakTrend-AR h1=0.56 | BreakTrend-AR h3=0.31 | BreakTrend-AR h5=0.33 | ETS-damped h1=1 | ETS-damped h3=1 | ETS-damped h5=1 | MS-2reg h1=0.88 | MS-2reg h3=1 | MS-2reg h5=1 | RW h1=1 | RW h3=1 | RW h5=1 | RW-drift h1=1 | RW-drift h3=1 | RW-drift h5=1 

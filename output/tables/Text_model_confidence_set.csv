@@ -1,0 +1,10 @@
+"Model","p_h1","p_h3"
+"RW",1,1
+"RW-drift",0.308,0.038
+"ARIMA-exp",0.008,0.004
+"ARIMA-roll20",0.039,0.461
+"ETS-damped",0.308,0.358
+"BreakTrend-AR",0.039,0.038
+"MS-2reg",0.308,0.038
+"LSTM",0.008,0.004
+"Combination",0.308,0.591

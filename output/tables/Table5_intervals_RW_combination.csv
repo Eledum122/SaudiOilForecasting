@@ -1,0 +1,8 @@
+"Model","Method","Cov_h1","Cov_h3","Cov_h5","IS_h1","IS_h3","IS_h5"
+"RW","Model-based",1,1,1,63,110,143
+"RW","Conformal",1,1,1,83,174,228
+"RW","ACI",1,1,1,63,132,151
+"RW","Rolling-10",0.91,0.94,1,57,88,102
+"Combination","Conformal",1,1,1,98,225,314
+"Combination","ACI",1,1,1,68,165,215
+"Combination","Rolling-10",0.94,0.97,0.93,45,80,135

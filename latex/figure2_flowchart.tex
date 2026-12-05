@@ -1,0 +1,92 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\pagestyle{empty}
+
+% ---- Colours for the flowchart (muted, print- and greyscale-friendly) ----
+\definecolor{flowNavy}{HTML}{1F3A5F}   % headers and borders
+\definecolor{flowData}{HTML}{EEF1F5}   % data box
+\definecolor{flowA}{HTML}{E3ECF6}      % Stage 1: historical analysis
+\definecolor{flowB}{HTML}{E4F0EA}      % Stage 2: point forecasts
+\definecolor{flowC}{HTML}{F7EEDF}      % Stage 3: prediction intervals
+\definecolor{flowArrow}{HTML}{4A5568}  % arrows
+
+\begin{document}
+\setcounter{figure}{1}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    every node/.append style={execute at begin node={\hyphenpenalty=10000\relax}},
+    header/.style={rectangle, rounded corners=2pt, fill=flowNavy, draw=flowNavy,
+        text=white, font=\footnotesize\bfseries, text width=4.1cm,
+        align=center, minimum height=11mm, inner sep=3pt},
+    step/.style={rectangle, rounded corners=2pt, draw=flowNavy!55, line width=0.4pt,
+        fill=#1, text width=4.1cm, align=center, minimum height=19mm, inner sep=4pt},
+    datab/.style={rectangle, rounded corners=2pt, draw=flowNavy, line width=0.6pt,
+        fill=flowData, text width=14.6cm, align=center, inner sep=5pt},
+    arrow/.style={-{Latex[length=2mm,width=1.6mm]}, line width=0.6pt, draw=flowArrow},
+    link/.style={-{Latex[length=2mm,width=1.6mm]}, line width=0.6pt, draw=flowArrow, dashed}
+]
+
+% ---- Input data ---------------------------------------------------------
+\node[datab] (data) {\textbf{Annual Saudi crude oil production, 1962--2025 (SAMA)}\\[1pt]
+    Log production $y_t$ and annual growth $g_t$};
+
+% ---- Stage headers ------------------------------------------------------
+\node[header, below=12mm of data, xshift=-5.3cm] (h1) {Stage 1\\Historical analysis};
+\node[header, below=12mm of data]                  (h2) {Stage 2\\Point forecasts};
+\node[header, below=12mm of data, xshift=5.3cm]  (h3) {Stage 3\\Prediction intervals};
+
+% ---- Stage 1 ------------------------------------------------------------
+\node[step=flowA, below=4mm of h1] (a1) {\textbf{Unit root tests}\\ADF, KPSS and Zivot--Andrews tests on $y_t$ and $g_t$};
+\node[step=flowA, below=5mm of a1] (a2) {\textbf{Trend breaks}\\Bai--Perron procedure on $y_t$};
+\node[step=flowA, below=5mm of a2] (a3) {\textbf{Variance breaks}\\ICSS procedure on $g_t$};
+\node[step=flowA, below=5mm of a3] (a4) {\textbf{Regimes}\\Dated trend and volatility regimes};
+
+% ---- Stage 2 ------------------------------------------------------------
+\node[step=flowB, below=4mm of h2] (b1) {\textbf{Rolling-origin estimation}\\Nine models re-estimated at each origin, 1991--2024};
+\node[step=flowB, below=5mm of b1] (b2) {\textbf{Point forecasts}\\$h=1$, 3 and 5 years\\(34, 32 and 30 forecasts)};
+\node[step=flowB, below=5mm of b2] (b3) {\textbf{Accuracy}\\RMSE relative to the RW, Diebold--Mariano test, model confidence set};
+\node[step=flowB, below=5mm of b3] (b4) {\textbf{Stability}\\Fluctuation test and alternative first origins};
+
+% ---- Stage 3 ------------------------------------------------------------
+\node[step=flowC, below=4mm of h3] (c1) {\textbf{Calibration errors}\\Past $h$-step errors observed by each origin};
+\node[step=flowC, below=5mm of c1] (c2) {\textbf{Interval methods}\\Model-based, conformal, ACI and Rolling-10\\(80\% and 95\%)};
+\node[step=flowC, below=5mm of c2] (c3) {\textbf{Interval evaluation}\\Empirical coverage and mean interval score};
+\node[step=flowC, below=5mm of c3] (c4) {\textbf{Final forecasts}\\2026--2030 with Rolling-10 intervals};
+
+% ---- Arrows -------------------------------------------------------------
+\coordinate (bus) at ($(data.south)+(0,-6mm)$);
+\draw[line width=0.6pt, draw=flowArrow] (data.south) -- (bus);
+\draw[arrow] (bus) -| (h1.north);
+\draw[arrow] (bus) -- (h2.north);
+\draw[arrow] (bus) -| (h3.north);
+
+\foreach \x/\y in {h1/a1,a1/a2,a2/a3,a3/a4,h2/b1,b1/b2,b2/b3,b3/b4,h3/c1,c1/c2,c2/c3,c3/c4}
+    \draw[arrow] (\x) -- (\y);
+
+% forecast errors feed the interval methods
+\draw[arrow] (b2.east) -- node[above, font=\scriptsize, text=flowArrow, align=center]{forecast\\[-2pt]errors} (b2.east -| c2.west);
+
+% dated regimes inform the comparison of results
+\draw[link] (a4.east) -- node[above, font=\scriptsize, text=flowArrow]{regimes} (a4.east -| b4.west);
+
+\end{tikzpicture}
+\caption{Analytical framework: historical analysis, point forecast evaluation and prediction interval evaluation}
+\label{fig:methodology_flowchart}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize
+\textbf{Note(s):} Each model was re-estimated using only data available at the forecast origin. Error-based intervals were calibrated separately for each model and horizon, using only errors whose target years had been observed by the forecast origin. The dashed arrow indicates that the dated regimes inform the interpretation of forecast results.\\
+\textbf{Source(s):} Authors' own work.}
+\end{figure}
+
+\end{document}

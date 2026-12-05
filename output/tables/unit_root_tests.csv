@@ -1,0 +1,5 @@
+"test","statistic","p_value","note"
+"ADF log production (trend)",-3.32892208425082,0.070818105465581,""
+"ADF growth (drift)",-4.44740622378369,0.000631940417811824,""
+"KPSS log production (trend)",0.138965471409673,0.0630269047969014,"p-value truncated at 0.10"
+"Zivot-Andrews log production",-5.10387246313624,NA,"break = 1981, 5% cv = -5.08"
